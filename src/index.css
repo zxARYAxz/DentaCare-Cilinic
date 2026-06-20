@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-clinic-text antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  [dir='rtl'] body,
+  [dir='rtl'] {
+    font-family: Vazirmatn, 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-teal px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-teal-dark focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border-2 border-teal bg-white px-6 py-3 text-sm font-semibold text-teal transition-all hover:bg-teal hover:text-white focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center rounded-lg bg-gold px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-gold-dark focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-teal md:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-3 max-w-2xl text-clinic-muted;
+  }
+
+  .card {
+    @apply rounded-2xl bg-clinic-card p-6 shadow-soft transition-shadow hover:shadow-card;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm transition-colors focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20;
+  }
+
+  .label-field {
+    @apply mb-2 block text-sm font-medium text-clinic-text;
+  }
+}
+
+.react-calendar {
+  @apply w-full rounded-xl border border-gray-100 bg-white p-4 shadow-soft;
+  font-family: inherit;
+}
+
+.react-calendar__navigation button {
+  @apply text-teal font-semibold;
+}
+
+.react-calendar__tile--active {
+  @apply !bg-teal !text-white rounded-lg;
+}
+
+.react-calendar__tile--now {
+  @apply bg-teal/10 rounded-lg;
+}
+
+.react-calendar__tile:disabled {
+  @apply bg-gray-50 text-gray-300;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
